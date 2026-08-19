@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wild Animal Facts Generator</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #2e7d32, #66bb6a);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      padding: 30px;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+      color: #2e7d32;
+    }
+
+    .emoji {
+      font-size: 4rem;
+      margin: 20px 0;
+    }
+
+    .fact {
+      font-size: 1.1rem;
+      margin: 20px 0;
+      color: #444;
+      min-height: 60px;
+    }
+
+    button {
+      background: #2e7d32;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background: #1b5e20;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 1.3rem;
+      }
+      .emoji {
+        font-size: 3rem;
+      }
+      .fact {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Wild Animal Facts Generator</h1>
+    <div class="emoji" id="emoji">🦁</div>
+    <div class="fact" id="fact">Click the button to discover a wild fact!</div>
+    <button onclick="generateFact()">Generate Fact</button>
+  </div>
+
+  <script>
+    const animalFacts = [
+      {emoji: "🦁", fact: "Lions are the only cats that live in groups called prides."},
+      {emoji: "🐘", fact: "Elephants can recognize themselves in a mirror."},
+      {emoji: "🦓", fact: "No two zebras have the same stripe pattern."},
+      {emoji: "🐒", fact: "Capuchin monkeys use tools like rocks to crack nuts."},
+      {emoji: "🐅", fact: "Tigers have striped skin, not just striped fur."},
+      {emoji: "🦒", fact: "A giraffe’s neck has the same number of bones as a human’s — seven."},
+      {emoji: "🐊", fact: "Crocodiles can go months without eating by slowing their metabolism."},
+      {emoji: "🦏", fact: "Rhinos’ horns are made of keratin, the same material as human nails."},
+      {emoji: "🐆", fact: "Leopards can carry prey twice their weight up into trees."},
+      {emoji: "🐧", fact: "Penguins propose to mates with pebbles."}
+    ];
+
+    function generateFact() {
+      const randomIndex = Math.floor(Math.random() * animalFacts.length);
+      const randomFact = animalFacts[randomIndex];
+      document.getElementById("emoji").textContent = randomFact.emoji;
+      document.getElementById("fact").textContent = randomFact.fact;
+    }
+  </script>
+</body>
+</html>
